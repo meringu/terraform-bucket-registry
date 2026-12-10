@@ -54,7 +54,7 @@ terraform-bucket-registry publish \
     --namespace foo \
     --dist-dir ./examples/terraform-provider-example/dist/ \
     --version $VERSION \
-    --destination file:///var/lib/bucket \
+    --destination "file:///var/lib/bucket?no_tmp_dir=true" \
     --bucket-url https://registry \
     --gpg-key-id $GPG_KEY_ID \
     --gpg-public-key-file $GPG_PUBLIC_KEY_FILE

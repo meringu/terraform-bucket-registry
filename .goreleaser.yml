@@ -1,3 +1,4 @@
+version: 2
 builds:
   - env:
       - CGO_ENABLED=0
@@ -28,5 +29,5 @@ brews:
     commit_author:
       name: Henry Muru Paenga
       email: meringu@gmail.com
-    folder: Formula
+    directory: Formula
     homepage: "https://github.com/meringu/terraform-bucket-registry"
