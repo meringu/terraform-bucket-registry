@@ -5,49 +5,46 @@
 class TerraformBucketRegistry < Formula
   desc ""
   homepage "https://github.com/meringu/terraform-bucket-registry"
-  version "0.2.3"
+  version "0.3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.2.3/terraform-bucket-registry_0.2.3_darwin_amd64.tar.gz"
-      sha256 "3a668a1414f8b62c0ad2b61f33ad2447fb56742d8775f76197cfcf99b7fb1c8f"
+      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.3.0/terraform-bucket-registry_0.3.0_darwin_amd64.tar.gz"
+      sha256 "fe7685d8fd7818b98caa878b5204dec88329beff01e9f6077697cc98d0ff0bba"
 
-      def install
+      define_method(:install) do
         bin.install "terraform-bucket-registry"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.2.3/terraform-bucket-registry_0.2.3_darwin_arm64.tar.gz"
-      sha256 "cc97c6c475bc0f5017e16eb48e3e8158952b6bc3fe516759196544a587565dd8"
+      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.3.0/terraform-bucket-registry_0.3.0_darwin_arm64.tar.gz"
+      sha256 "5ef16d09283a9969bd906a78897b40de1a496f343a68d5929710cf5d861909e3"
 
-      def install
+      define_method(:install) do
         bin.install "terraform-bucket-registry"
       end
     end
   end
 
   on_linux do
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.2.3/terraform-bucket-registry_0.2.3_linux_arm64.tar.gz"
-      sha256 "0d609ebdce96a9c600269e755dc0268c5a83eab7a53b04a3ec7c73e08a00e987"
-
-      def install
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.3.0/terraform-bucket-registry_0.3.0_linux_amd64.tar.gz"
+      sha256 "fc83c3e628b5519ff02d0c2233e5d5dc71099f9d7571647ee5c564dca2b342ea"
+      define_method(:install) do
         bin.install "terraform-bucket-registry"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.2.3/terraform-bucket-registry_0.2.3_linux_armv6.tar.gz"
-      sha256 "a79abc9547a82544d912cbf2ee4996de4e497d7e727254b442ba0ba70cb71542"
-
-      def install
+      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.3.0/terraform-bucket-registry_0.3.0_linux_armv6.tar.gz"
+      sha256 "8c05ea9bcb7c08da0c5681a7cec8bfec325fa3ddbf11ad836ff8dc7264b07d09"
+      define_method(:install) do
         bin.install "terraform-bucket-registry"
       end
     end
-    if Hardware::CPU.intel?
-      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.2.3/terraform-bucket-registry_0.2.3_linux_amd64.tar.gz"
-      sha256 "5c1c7e25207613682b7cfcfc23545230272ff3627f1c066aaa3e5199a3bb0734"
-
-      def install
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/meringu/terraform-bucket-registry/releases/download/v0.3.0/terraform-bucket-registry_0.3.0_linux_arm64.tar.gz"
+      sha256 "f6bcfc880bd80d1241a6ef794634f4b4b9eea529e3775621725b160a4581f1ab"
+      define_method(:install) do
         bin.install "terraform-bucket-registry"
       end
     end
